@@ -3,8 +3,7 @@
 .lhead .lede{margin:20px 0 0;max-width:46ch;font-size:19px}
 .lhead .art{width:100%;max-width:440px;justify-self:center}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.jump a{font-size:14.5px;color:var(--ink-2);background:#fffdf9;border:1px solid var(--line);border-radius:999px;padding:6px 14px;transition:border-color .2s,color .2s}
-.jump a:hover{border-color:var(--primary);color:var(--primary)}
+.jump a{font-size:14.5px;color:var(--ink-2);background:#fffdf9;border:1px solid var(--line);border-radius:999px;padding:6px 14px;transition:border-color var(--dur-hover) ease,color var(--dur-hover) ease}
 .fam{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:80px}
 .fam-h{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
 .fam-h h2{font-size:clamp(30px,3vw,42px);line-height:1.1}
@@ -15,8 +14,7 @@
 .sc .disc2>picture{width:78%}.sc .disc2 img{width:100%;height:auto}
 
 .sc h3{font-size:24px;line-height:1.15}
-.sc h3 span{background:linear-gradient(var(--primary),var(--primary)) no-repeat 0 100%/0 1.5px;padding-bottom:2px;transition:background-size .45s var(--ease)}
-.sc:hover h3 span{background-size:100% 1.5px}
+.sc h3 span{background:linear-gradient(var(--primary),var(--primary)) no-repeat 0 100%/0 1.5px;padding-bottom:2px;transition:background-size var(--dur-ui) var(--ease-out)}
 .sc p{font-size:15px;color:var(--ink-2)}
 .explain{padding:96px 0;border-top:1px solid var(--line)}
 .explain .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
@@ -72,3 +70,8 @@
 .lhead .in{padding-top:44px;padding-bottom:40px;gap:40px}
 .lhead h1{margin-top:0}
 .lhead .art{max-width:300px}
+/* hover only for real pointers */
+@media (hover:hover) and (pointer:fine){
+ .jump a:hover{border-color:var(--primary);color:var(--primary)}
+ .sc:hover h3 span{background-size:100% 1.5px}
+}

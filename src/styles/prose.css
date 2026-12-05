@@ -5,8 +5,7 @@
 .prose h2{font-size:clamp(30px,3vw,40px);line-height:1.12;margin-top:2.2em;color:var(--ink)}
 .prose h3{font-size:25px;line-height:1.25;margin-top:1.8em;color:var(--ink)}
 .prose h4,.prose h5{font-family:var(--sans);font-weight:600;font-size:18px;margin-top:1.6em;color:var(--ink)}
-.prose a{color:var(--primary);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--primary) 35%,transparent);text-underline-offset:3px;transition:text-decoration-color .2s}
-.prose a:hover{text-decoration-color:var(--primary)}
+.prose a{color:var(--primary);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--primary) 35%,transparent);text-underline-offset:3px;transition:text-decoration-color var(--dur-hover) ease}
 .prose ul,.prose ol{padding-left:1.3em}
 .prose li+li{margin-top:.45em}
 .prose li::marker{color:var(--primary)}
@@ -35,4 +34,8 @@
 @media(max-width:760px){.reading{display:block;padding-top:28px;padding-bottom:72px}.prose{font-size:17px}.evidence{padding:22px}}
 .prose sup.src{margin-left:3px}
 .prose sup.src a{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:500;line-height:1;padding:3px 6px;border-radius:6px;background:var(--soft);color:var(--primary);text-decoration:none;vertical-align:.35em}
-.prose sup.src a:hover{background:var(--primary);color:#fff}
+/* hover only for real pointers */
+@media (hover:hover) and (pointer:fine){
+ .prose a:hover{text-decoration-color:var(--primary)}
+ .prose sup.src a:hover{background:var(--primary);color:#fff}
+}
