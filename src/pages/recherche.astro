@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro'
 <Base title="Rechercher | La Troisième Vague" description="Cherchez une substance, un guide de microdosage ou un article sur les psychédéliques : effets, risques, recherche et repères de sécurité." noindex>
   <section class="pagehead"><div class="in">
     <h1>Rechercher</h1>
-    <form class="search" role="search" action="/recherche/"><label class="sr" for="q">Rechercher sur La Troisième Vague</label><input type="search" id="q" name="s" required placeholder="Une substance, un sujet…" /><button class="btn p" type="submit">Rechercher</button></form>
+    <form class="search" role="search" action="/recherche/"><label class="sr" for="q">Rechercher sur La Troisième Vague</label><input type="search" id="q" name="s" enterkeyhint="search" required placeholder="Une substance, un sujet…" /><button class="btn p" type="submit">Rechercher</button></form>
     <p id="search-status" role="status" style="margin-top:18px;color:var(--ink-3)"></p>
     <div class="results" id="results"></div>
   </div></section>
@@ -14,7 +14,16 @@ import Base from '../layouts/Base.astro'
   const query = new URLSearchParams(location.search).get('s') || ''
   const input = document.querySelector<HTMLInputElement>('#q')!, status = document.querySelector('#search-status')!, results = document.querySelector('#results')!
   input.value = query
+  const suggest = (lead: string) => {
+    const p = document.createElement('p'); p.className = 'search-empty'; p.append(lead + ' Essayez ')
+    ;['psilocybine', 'interactions', 'microdosage'].forEach((w, i) => { const a = document.createElement('a'); a.href = `/recherche/?s=${w}`; a.textContent = w; p.append(i ? ', ' : '', a) })
+    const all = document.createElement('a'); all.href = '/substances/'; all.textContent = 'parcourez les 22 fiches'
+    p.append(', ou ', all, '.'); results.append(p)
+  }
+  if (!query) suggest('Cherchez une substance, un effet ou un risque.')
   if (query) {
+    // The index is large on a slow connection: say that something is happening.
+    status.textContent = 'Recherche en cours…'
     try {
       const pages: { title: string; path: string; description: string; text: string }[] = await (await fetch('/search.json')).json()
       const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -26,6 +35,7 @@ import Base from '../layouts/Base.astro'
         a.href = p.path; b.textContent = p.title.replace(/ \| La Troisième Vague$/, ''); d.textContent = p.description || p.text.slice(0, 200)
         a.append(b, d); results.append(a)
       }
+      if (!scored.length) suggest('Aucune page ne contient tous ces mots.')
     } catch { status.textContent = 'La recherche est indisponible. Réessayez dans quelques instants.' }
   }
 </script>

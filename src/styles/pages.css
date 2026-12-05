@@ -25,21 +25,22 @@
 .step li::marker{color:var(--primary)}
 .form{display:grid;gap:18px;max-width:640px}
 .form label{display:grid;gap:6px;font-size:14.5px;font-weight:500}
-.form input,.form textarea{font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);transition:border-color var(--dur-hover) ease}
-.form input:focus,.form textarea:focus{outline:none;border-color:var(--primary)}
+.form input,.form textarea{font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--field);background:#fffdf9;color:var(--ink);transition:border-color var(--dur-hover) ease}
+.form input:focus,.form textarea:focus{border-color:var(--primary)}
 .form textarea{min-height:180px;resize:vertical}
 .form .hp-field{position:absolute;left:-9999px}
 .form button{border:0;font:inherit;justify-self:start}
 .form-status{font-size:15px;color:var(--primary)}
 .form-status[data-error=true]{color:#b5432a}
 .search{display:flex;gap:10px;max-width:640px;margin-top:28px}
-.search input{flex:1;font:inherit;font-size:17px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fffdf9}
-.search input:focus{outline:none;border-color:var(--primary)}
+.search input{flex:1;font:inherit;font-size:17px;padding:14px 16px;border-radius:12px;border:1px solid var(--field);background:#fffdf9;color:var(--ink)}
+.search input::placeholder{color:var(--ink-3)}
+.search input:focus{border-color:var(--primary)}
 .search button{border:0;font:inherit}
 .results{display:grid;gap:4px;margin-top:36px;max-width:780px}
-.results a{display:block;padding:18px 0;border-bottom:1px solid var(--line)}
-.results a b{display:block;font-family:var(--serif);font-weight:400;font-size:23px;color:var(--ink)}
-.results a span{display:block;font-size:15px;color:var(--ink-2);margin-top:4px}
+.results>a{display:block;padding:18px 0;border-bottom:1px solid var(--line)}
+.results>a b{display:block;font-family:var(--serif);font-weight:400;font-size:23px;color:var(--ink)}
+.results>a span{display:block;font-size:15px;color:var(--ink-2);margin-top:4px}
 @media(max-width:960px){.split{grid-template-columns:1fr;gap:28px}.split .art{max-width:260px;order:-1;justify-self:start}.waves,.lines,.steps{grid-template-columns:1fr}.search{flex-direction:column}}
 /* contact */
 .chead .art{max-width:340px}
@@ -49,19 +50,19 @@
 .topics legend{font-family:var(--serif);font-size:22px;margin-bottom:12px;padding:0}
 .topic{position:relative;cursor:pointer}
 .topic input{position:absolute;opacity:0}
-.topic span{display:block;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--page);transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
+.topic span{display:block;height:100%;padding:14px 16px;border:1px solid var(--field);border-radius:14px;background:var(--page);transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
 .topic b{display:block;font-weight:500;font-size:15px}
 .topic small{display:block;font-size:13.5px;color:var(--ink-3);margin-top:2px}
 .topic input:checked+span{border-color:var(--primary);background:var(--soft);box-shadow:inset 0 0 0 1px var(--primary)}
 .topic input:focus-visible+span{outline:2px solid var(--primary);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{position:relative;display:grid;gap:7px;font-size:14.5px;font-weight:500}
-.field input,.field textarea{font:inherit;font-weight:400;font-size:16px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--page);color:var(--ink);transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
-.field input::placeholder,.field textarea::placeholder{color:#a3a3b2}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--primary);background:#fff}
+.field input,.field textarea{font:inherit;font-weight:400;font-size:16px;padding:13px 15px;border-radius:12px;border:1px solid var(--field);background:var(--page);color:var(--ink);transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink-3)}
+.field input:focus,.field textarea:focus{border-color:var(--primary);background:#fff}
 .field input:user-invalid,.field textarea:user-invalid{border-color:#c4553a}
 .field textarea{min-height:200px;resize:vertical;line-height:1.55}
-.field .count{position:absolute;right:12px;bottom:10px;font-style:normal;font-size:12.5px;font-weight:400;color:var(--ink-3)}
+.field .count{position:absolute;right:12px;bottom:10px;font-style:normal;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:400;color:var(--ink-3)}
 .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:4px}
 .send button{border:0;font:inherit;font-size:15px;font-weight:500}
 .privacy{font-size:13.5px;color:var(--ink-3);max-width:36ch}
@@ -84,7 +85,7 @@
 .cform .form-status{padding:14px 16px;border-radius:12px;background:var(--soft)}
 .cform .form-status[data-error=true]{background:#fbe8df}
 /* 404 */
-.nf{min-height:calc(100svh - 76px - 95px);display:flex;align-items:center;padding:56px 0}
+.nf{min-height:calc(100vh - 76px - 95px);min-height:calc(100svh - 76px - 95px);display:flex;align-items:center;padding:56px 0}
 .nf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;width:100%}
 .nf-code{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(90px,12vw,170px);line-height:.9;color:color-mix(in srgb,var(--primary) 30%,transparent)}
 .nf h1{font-size:clamp(40px,4.8vw,70px);line-height:1.04;margin-top:10px}
@@ -106,9 +107,10 @@
  .line:hover{border-color:var(--primary)}
  .line:hover b{color:var(--primary)}
  .line:hover .call{background:var(--primary);color:#fff}
- .results a:hover b{color:var(--primary)}
+ .results>a:hover b{color:var(--primary)}
  .topic:hover span{border-color:color-mix(in srgb,var(--primary) 40%,transparent)}
  .cbox li a:hover strong{color:var(--primary)}
  .rail-link:hover .ar{transform:translate(2px,-2px)}
 }
 .line:active{border-color:var(--primary)}.line:active .call{background:var(--primary);color:#fff}
+.search-empty{color:var(--ink-2);max-width:60ch}.search-empty a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}

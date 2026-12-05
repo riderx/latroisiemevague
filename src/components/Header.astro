@@ -24,7 +24,7 @@ const isActive = (href: string) => current === href || (href !== '/' && current.
     {nav.map(item => item.mega === 'substances' ? (
       <div class="dd"><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label} <Fragment set:html={chev} /></a>
         <div class="mega"><div class="mgrid">{famLinks.map(f => (
-          <div class="mcol" style={f.slugs.length > 8 ? '--span:2' : undefined}><h6>{f.name}</h6><div class="mlinks">{f.links.map(l => <a href={l.href} data-img={l.img} data-t={l.name}><span>{l.name}</span></a>)}</div></div>
+          <div class="mcol" style={f.slugs.length > 8 ? '--span:2' : undefined}><p class="mh">{f.name}</p><div class="mlinks">{f.links.map(l => <a href={l.href} data-img={l.img} data-t={l.name}><span>{l.name}</span></a>)}</div></div>
         ))}</div>
         <a href="/substances/" class="feat k2"><span class="fimg"><img src={featSubst} alt="" width="180" height="180" loading="lazy" /></span><span class="ftxt"><b>Les 22 fiches</b><span>Effets, risques, interactions et statut légal de chaque substance.</span></span><span class="fcta">Toutes les fiches<i><Arrow /></i></span></a></div></div>
     ) : item.mega === 'articles' ? (
@@ -46,8 +46,11 @@ const isActive = (href: string) => current === href || (href !== '/' && current.
   burger.addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open')
     burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu')
+    // The open menu covers the page: keep Tab and screen readers inside the menu and header.
+    document.querySelector<HTMLElement>('.frame')?.toggleAttribute('inert', open)
   })
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) burger.click() })
+  matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches && document.body.classList.contains('menu-open')) burger.click() })
   document.querySelectorAll<HTMLElement>('.mega').forEach(m => {
     const img = m.querySelector<HTMLImageElement>('.fimg img'), t = m.querySelector('.ftxt b')
     if (!img || !t) return

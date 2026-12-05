@@ -143,8 +143,9 @@
 .signup{margin-top:34px;padding-top:24px;border-top:1px solid var(--line);max-width:460px}
 .signup label{font-size:14.5px;color:var(--ink-2)}
 .signup div{display:flex;gap:10px;margin-top:10px}
-.signup input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fffdf9}
-.signup input[type=email]:focus{outline:none;border-color:var(--primary)}
+.signup input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--field);background:#fffdf9;color:var(--ink)}
+.signup input::placeholder{color:var(--ink-3)}
+.signup input[type=email]:focus{border-color:var(--primary)}
 .signup button{border:0;font:inherit}
 .signup .hp-field{position:absolute;left:-9999px}
 .signup .form-status{font-size:14.5px;margin-top:8px;color:var(--primary)}
