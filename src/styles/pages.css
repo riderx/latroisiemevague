@@ -1,5 +1,6 @@
 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
-.split .art{max-width:420px;justify-self:center}
+.split .art{width:100%;max-width:420px;justify-self:center}
+/* .art boxes are justified (shrink-to-fit): an explicit width keeps their space reserved before the image loads */
 .split .art img{display:block;width:100%;height:auto}
 .waves{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
 .wave{border-radius:18px;padding:30px}

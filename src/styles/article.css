@@ -17,7 +17,7 @@
 .afeat{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;border-radius:22px;padding:48px;margin-top:40px}
 .afeat h2{font-size:clamp(32px,3.2vw,46px);line-height:1.1;margin-top:8px}
 .afeat p{color:var(--ink-2);margin-top:14px;font-size:17px;max-width:48ch}
-.afeat .art{max-width:360px;justify-self:center}
+.afeat .art{width:100%;max-width:360px;justify-self:center}
 .afeat .art>picture img{display:block;width:100%;height:auto}
 
 @media(max-width:960px){.alist{grid-template-columns:1fr}.acard{min-height:0}.afeat{grid-template-columns:1fr;padding:28px}.ahead .in{padding-top:44px}}
