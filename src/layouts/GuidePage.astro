@@ -113,6 +113,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
 </Base>
 <script>
   const bar = document.querySelector<HTMLElement>('.read-progress')!, art = document.getElementById('guide-article')!
-  const upd = () => { const r = art.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); bar.style.transform = `scaleX(${p})` }
-  addEventListener('scroll', upd, { passive: true }); upd()
+  let frame = 0
+  const upd = () => { frame = 0; const r = art.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); bar.style.transform = `scaleX(${p})` }
+  addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(upd) }, { passive: true }); upd()
 </script>

@@ -3,3 +3,10 @@
 @font-face{font-family:'Switzer';src:url('/fonts/switzer-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Switzer';src:url('/fonts/switzer-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:'Switzer';src:url('/fonts/switzer-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+/* Metric-matched fallbacks: local fonts resized to the web fonts' width and line metrics, so the swap does not move text.
+   Values come from the average glyph width of French text and the hhea metrics of each file (Georgia and Arial as references). */
+@font-face{font-family:'Erode Fallback';src:local('Georgia');font-weight:400;font-style:normal;size-adjust:91.53%;ascent-override:101.6%;descent-override:24.04%;line-gap-override:9.83%}
+@font-face{font-family:'Erode Fallback';src:local('Georgia Italic'),local('Georgia-Italic');font-weight:400;font-style:italic;size-adjust:87.19%;ascent-override:106.66%;descent-override:25.23%;line-gap-override:10.32%}
+@font-face{font-family:'Switzer Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans');font-weight:400;font-style:normal;size-adjust:99.94%;ascent-override:98.06%;descent-override:25.02%;line-gap-override:9.01%}
+@font-face{font-family:'Switzer Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans');font-weight:500;font-style:normal;size-adjust:101.06%;ascent-override:96.97%;descent-override:24.74%;line-gap-override:8.91%}
+@font-face{font-family:'Switzer Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');font-weight:600;font-style:normal;size-adjust:95.58%;ascent-override:102.53%;descent-override:26.16%;line-gap-override:9.42%}

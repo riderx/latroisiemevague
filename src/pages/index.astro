@@ -65,20 +65,20 @@ const eye = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-w
   <div class="band pat"></div>
 
   <section class="sec center"><div class="in">
-    <h2 class="h2 rv">Trois points de départ, <em>selon votre question</em></h2>
-    <p class="lede rv">Une fiche sur une substance, un guide sur le microdosage ou un article de fond : choisissez selon votre question.</p>
+    <h2 class="h2">Trois points de départ, <em>selon votre question</em></h2>
+    <p class="lede">Une fiche sur une substance, un guide sur le microdosage ou un article de fond : choisissez selon votre question.</p>
     <div class="cards">
-      <a class="card c1 rv" href="/substances/"><h3>Les fiches sur les substances</h3><p>Psilocybine, LSD, MDMA, kétamine, ayahuasca… Effets, risques, recherche et contexte légal, substance par substance.</p><span class="more">Parcourir les fiches <Arrow /></span>
+      <a class="card c1" href="/substances/"><h3>Les fiches sur les substances</h3><p>Psilocybine, LSD, MDMA, kétamine, ayahuasca… Effets, risques, recherche et contexte légal, substance par substance.</p><span class="more">Parcourir les fiches <Arrow /></span>
         <div class="art"><Ill name="specimen-base" /><Ill name="specimen-lens" class="mv lens" style="left:52.4%;top:43.3%;width:32.9%" widths={[160, 240]} sizes="120px" /></div></a>
-      <a class="card c2 rv" href="/blog/"><h3>Comprendre et approfondir</h3><p>Le contexte, le cerveau, la dépendance, les expériences difficiles : des articles de fond pour mieux comprendre.</p><span class="more">Lire les articles <Arrow /></span>
+      <a class="card c2" href="/blog/"><h3>Comprendre et approfondir</h3><p>Le contexte, le cerveau, la dépendance, les expériences difficiles : des articles de fond pour mieux comprendre.</p><span class="more">Lire les articles <Arrow /></span>
         <div class="art"><Ill name="library-base" /><Ill name="library-sprout" class="mv sprout" style="left:74%;top:8.1%;width:23.6%" widths={[120, 200]} sizes="90px" /></div></a>
-      <a class="card c3 rv" href="/microdosing/"><h3>Le microdosage</h3><p>Ce que mesurent vraiment les essais contrôlés, et pourquoi les résultats sont souvent proches du placebo.</p><span class="more">Voir le microdosage <Arrow /></span>
+      <a class="card c3" href="/microdosing/"><h3>Le microdosage</h3><p>Ce que mesurent vraiment les essais contrôlés, et pourquoi les résultats sont souvent proches du placebo.</p><span class="more">Voir le microdosage <Arrow /></span>
         <div class="art"><Ill name="molecule-base" /><Ill name="molecule-globe" class="mv globe" style="left:79%;top:36.6%;width:19.4%" widths={[120, 200]} sizes="80px" /></div></a>
     </div>
   </div></section>
 
   <section class="sec pat"><div class="in">
-    <div class="box rv">
+    <div class="box">
       <div class="txt"><h2>Connaître les risques, <em>savoir réagir</em></h2><p>La substance, les associations, l’état de santé et le contexte peuvent tous contribuer à un accident grave.</p>
         <div class="acc">
           <div class="acc-i open"><button type="button" aria-expanded="true">Interactions médicamenteuses<span class="pm"></span></button><div class="acc-p"><div><p>Lithium, IMAO, certains antidépresseurs, tramadol : certaines associations peuvent provoquer des convulsions ou un syndrome sérotoninergique. Ne modifiez jamais un traitement sans avis médical.</p></div></div></div>
@@ -93,9 +93,9 @@ const eye = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-w
   </div></section>
 
   <section class="sec center" style="padding-bottom:96px"><div class="in">
-    <h2 class="h2 rv">Vingt-deux substances, <em>une par une</em></h2>
-    <p class="lede rv">Pour chaque substance, nous présentons les données disponibles et ce qui reste incertain.</p>
-    <div style="margin-top:28px" class="rv"><a class="btn l" href="/substances/">Voir toutes les fiches<Arrow /></a></div>
+    <h2 class="h2">Vingt-deux substances, <em>une par une</em></h2>
+    <p class="lede">Pour chaque substance, nous présentons les données disponibles et ce qui reste incertain.</p>
+    <div style="margin-top:28px"><a class="btn l" href="/substances/">Voir toutes les fiches<Arrow /></a></div>
   </div>
   <div class="marquee" id="mq">
     {[rowA, rowB].map((row, r) => (
@@ -108,7 +108,7 @@ const eye = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-w
   <div class="band pat"></div>
 
   <section class="sec"><div class="in">
-    <div class="vals rv">
+    <div class="vals">
       <div class="lft"><h2>Ce que vous pouvez attendre <em>de nos contenus</em></h2><p>Une information utile n’est ni alarmiste ni complaisante. Voici les règles que nous appliquons à chaque page.</p><Ill name="x-values" widths={[320, 480]} sizes="(max-width: 960px) 70vw, 400px" /></div>
       <div class="vgrid">
         <div class="v"><div class="ic"><IconSource /></div><h3>Sourcé</h3><p>Chaque affirmation renvoie à une étude ou à une autorité de santé, citée dans le texte.</p></div>
@@ -120,7 +120,7 @@ const eye = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-w
   </div></section>
 
   <section class="sec pat" id="aide"><div class="in">
-    <div class="help rv">
+    <div class="help">
       <div><h2>Besoin d’aide <em>maintenant</em>&#8239;?</h2><p class="sub">Vous pouvez demander de l’aide ou parler de ce qui vous arrive.</p>
         <div class="nums">{homeHelp.map(h => <a href={`tel:${h.tel}`}><span><small>{h.service} · {h.country}</small><b>{h.number}</b></span><span class="call" set:html={phone} /></a>)}</div></div>
       <div class="art"><Ill name="x-help2" alt="Un coin calme pour veiller sur quelqu’un : coussin, couverture, eau, oranges, lampe et téléphone." widths={[400, 640]} sizes="(max-width: 960px) 80vw, 460px" /></div>
@@ -128,11 +128,11 @@ const eye = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-w
   </div></section>
 
   <section class="sec"><div class="in tg">
-    <div class="rv"><h2>Suivez les nouvelles publications <em>sur Telegram</em></h2><p class="sub">Un message quand un article paraît ou qu’une fiche est mise à jour.</p>
+    <div><h2>Suivez les nouvelles publications <em>sur Telegram</em></h2><p class="sub">Un message quand un article paraît ou qu’une fiche est mise à jour.</p>
       <ul class="ticks"><li>Un message par publication, jamais plus</li><li>Aucune publicité, aucun lien sponsorisé</li><li>Vous pouvez quitter la chaîne à tout moment</li></ul>
       <a class="btn p" href={TELEGRAM_URL} rel="noopener">Rejoindre la chaîne<Arrow /></a>
-      <form class="signup" method="post" action="/api/forms" data-form-kind="newsletter"><input type="hidden" name="kind" value="newsletter" /><label for="nl-email">Ou par courriel, une fois par mois au plus</label><div><input id="nl-email" name="email" type="email" autocomplete="email" required placeholder="votre@email.fr" maxlength="254" /><button class="btn s" type="submit">S’inscrire</button></div><input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /><p class="form-status" role="status" aria-live="polite"></p></form></div>
-    <div class="rv"><div class="chat" data-reveal>
+      <form class="signup" method="post" action="/api/forms" data-form-kind="newsletter"><input type="hidden" name="kind" value="newsletter" /><label for="nl-email">Ou par courriel, une fois par mois au plus</label><div><input id="nl-email" name="email" type="email" autocomplete="email" enterkeyhint="send" required placeholder="votre@email.fr" maxlength="254" /><button class="btn s" type="submit">S’inscrire</button></div><input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /><p class="form-status" role="status" aria-live="polite"></p></form></div>
+    <div><div class="chat">
       <div class="top"><svg class="back" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="av"><Logo size={30} id="lgt" /></span><div><b>La Troisième Vague</b><span>chaîne Telegram</span></div></div>
       <div class="feed"><span class="day">Novembre 2026</span>
         {news.map(a => <a class="msg" href={a.path}><span class="from">La Troisième Vague</span><span class="prev"><span><small>{a.category}</small><h3 class="h5">{a.title}</h3></span><span class={`th ${tintFor(a.id)}`}><Ill name={a.cover} widths={[128]} sizes="64px" /></span></span><span class="meta"><Fragment set:html={eye} />{formatDate(a.modified)}</span></a>)}
@@ -141,8 +141,8 @@ const eye = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-w
   </div></section>
 
   <section class="sec" style="padding-bottom:0;border-bottom:0"><div class="in center">
-    <h2 class="h2 rv">Questions <em>fréquentes</em></h2>
-    <p class="lede rv">Vous ne trouvez pas la réponse ? <a href="/contact/" style="text-decoration:underline">Écrivez-nous</a>, nous lisons chaque message.</p></div>
+    <h2 class="h2">Questions <em>fréquentes</em></h2>
+    <p class="lede">Vous ne trouvez pas la réponse ? <a href="/contact/" style="text-decoration:underline">Écrivez-nous</a>, nous lisons chaque message.</p></div>
     <div class="faq in">{faq.map(([q, a]) => <div class="acc-i"><button type="button" aria-expanded="false">{q}<span class="pm"></span></button><div class="acc-p"><div><p>{a}</p></div></div></div>)}</div>
     <div class="final2">
       <Ill name="frame" class="frame-ill" alt="Un paysage continu qui encadre la page : forêt et liane d’ayahuasca, molécule, blé et fiole, phare et microscope, livres, crapaud et iboga, reliés par une rivière." widths={[768, 1152, 1536]} sizes="(max-width: 1440px) 100vw, 1440px" />
@@ -153,6 +153,9 @@ const eye = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-w
   <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2 2l13 5.2-5.6 1.6L7.8 15z" style="fill:var(--primary)" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span></span></div>
 </Base>
 <script>
+  // Pause the hero's ambient loops while it is off screen: nobody sees them, the phone still paints them.
+  const hero = document.querySelector('.hero')!
+  new IntersectionObserver(([e]) => hero.classList.toggle('idle', !e.isIntersecting)).observe(hero)
   const ptr = document.getElementById('ptr')!, label = ptr.querySelector('span')!
   if (matchMedia('(hover: hover)').matches) {
     addEventListener('scroll', () => ptr.classList.remove('on'), { passive: true })

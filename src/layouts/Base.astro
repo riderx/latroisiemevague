@@ -16,11 +16,12 @@ const og = new URL(image, SITE).href
 <!doctype html>
 <html lang="fr-FR">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} />
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
   <meta name="theme-color" content="#fdfbf8" />
   <link rel="preload" href="/fonts/erode-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/erode-400i.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content={type} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
@@ -35,8 +36,6 @@ const og = new URL(image, SITE).href
   <Header />
   <div class="frame"><main id="contenu"><slot /></main><Footer /></div>
   <script>
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target) } }), { threshold: 0.12 })
-    document.querySelectorAll('.rv,[data-reveal]').forEach(el => io.observe(el))
     document.querySelectorAll<HTMLButtonElement>('.acc-i > button').forEach(b => b.addEventListener('click', () => {
       const item = b.parentElement!, open = item.classList.contains('open')
       item.parentElement!.querySelectorAll('.acc-i').forEach(x => { x.classList.remove('open'); x.querySelector('button')?.setAttribute('aria-expanded', 'false') })
