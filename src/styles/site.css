@@ -4,7 +4,7 @@
   --primary:#1f5a66;--primary-2:#174852;--accent:var(--primary);--soft:#e1edef;
   --t1:#fbe8df;--t2:#e4f0e2;--t3:#ebe8fb;--t4:#fcf0d4;--sand:#efe7da;
   --dot:#ece2d4;
-  --serif:Erode,Georgia,serif;--sans:Switzer,system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.24,1);
+  --serif:Erode,'Erode Fallback',Georgia,serif;--sans:Switzer,'Switzer Fallback',system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
